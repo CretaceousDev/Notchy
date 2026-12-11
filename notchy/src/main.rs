@@ -117,7 +117,7 @@ impl eframe::App for Notchy {
             egui::lerp(COLLAPSED.x..=EXPANDED.x, t),
             egui::lerp(COLLAPSED.y..=EXPANDED.y, t),
         );
-        if (size - self.last_size).abs().max_elem() > 0.25 || ctx.frame_nr() < 3 {
+        if (size - self.last_size).abs().max_elem() > 0.25 || ctx.cumulative_pass_nr() < 3 {
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(size));
             ctx.send_viewport_cmd(ViewportCommand::OuterPosition(pos2(
                 (screen_w - size.x) / 2.0,
